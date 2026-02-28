@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safahi Corp — California Government Technology Consulting</title>
+<meta name="description" content="Safahi Corp provides specialized technology consulting services to California state agencies. Civil 3D development, software engineering, and IT advisory services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0a1628; --navy-mid: #121f36; --navy-light: #1a2d4d;
+  --slate: #475569; --silver: #94a3b8; --off-white: #f1f5f9; --white: #ffffff;
+  --gold: #c8a44e; --gold-light: #dabb6a;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--navy); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,22,40,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,164,78,0.15); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 0.02em; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--silver); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); padding: 0.5rem 1.25rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--gold); color: var(--navy); }
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; }
+.mobile-toggle span { display: block; width: 22px; height: 2px; background: var(--silver); margin: 5px 0; }
+
+.hero { background: linear-gradient(165deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy-light) 100%); min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%; opacity: 0.03; background: repeating-linear-gradient(45deg, transparent, transparent 40px, var(--gold) 40px, var(--gold) 41px); }
+.hero-inner { max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 6rem; position: relative; z-index: 1; }
+.hero-badge { display: inline-block; border: 1px solid rgba(200,164,78,0.4); color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; margin-bottom: 2rem; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.5rem,5vw,4rem); color: var(--white); line-height: 1.15; max-width: 700px; margin-bottom: 1.5rem; font-weight: 700; }
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p { color: var(--silver); font-size: 1.125rem; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary { background: var(--gold); color: var(--navy); border: none; padding: 0.875rem 2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.25); color: var(--white); padding: 0.875rem 2rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-outline:hover { border-color: var(--white); }
+.hero-stats { display: flex; gap: 4rem; margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.hero-stat h3 { font-family: var(--serif); font-size: 2.25rem; color: var(--gold); font-weight: 700; }
+.hero-stat p { color: var(--silver); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+.section-title { font-family: var(--serif); font-size: clamp(1.75rem,3vw,2.5rem); color: var(--navy); line-height: 1.2; margin-bottom: 1rem; font-weight: 700; }
+.section-desc { color: var(--slate); font-size: 1.05rem; max-width: 640px; margin-bottom: 3rem; }
+
+.about { background: var(--off-white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.about-text p { color: var(--slate); margin-bottom: 1.25rem; font-size: 1rem; line-height: 1.75; }
+.about-highlights { display: grid; gap: 1.5rem; }
+.highlight-card { background: var(--white); padding: 1.75rem; border-left: 3px solid var(--gold); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.highlight-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+.highlight-card p { font-size: 0.875rem; color: var(--slate); line-height: 1.6; }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.service-card { border: 1px solid #e2e8f0; padding: 2.25rem; transition: all 0.25s; position: relative; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.service-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { width: 48px; height: 48px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--gold); font-size: 1.25rem; }
+.service-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+.service-card p { font-size: 0.9rem; color: var(--slate); line-height: 1.65; }
+.service-card ul { list-style: none; margin-top: 1rem; }
+.service-card li { font-size: 0.825rem; color: var(--slate); padding: 0.3rem 0; padding-left: 1.25rem; position: relative; }
+.service-card li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; background: var(--gold); }
+
+.contracts { background: var(--navy); color: var(--white); }
+.contracts .section-title { color: var(--white); }
+.contracts .section-desc { color: var(--silver); }
+.contract-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.contract-card { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; transition: border-color 0.25s; }
+.contract-card:hover { border-color: rgba(200,164,78,0.3); }
+.contract-card .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(200,164,78,0.3); padding: 0.2rem 0.6rem; margin-bottom: 1rem; }
+.contract-card h3 { font-size: 1.05rem; color: var(--white); margin-bottom: 0.5rem; font-weight: 600; }
+.contract-card p { font-size: 0.875rem; color: var(--silver); line-height: 1.6; }
+.contract-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
+.contract-meta span { font-size: 0.75rem; color: var(--silver); }
+.contract-meta strong { color: var(--white); }
+
+.capabilities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.cap-item { text-align: center; padding: 2rem 1rem; border: 1px solid #e2e8f0; }
+.cap-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.35rem; }
+.cap-item p { font-size: 0.8rem; color: var(--slate); }
+.cap-icon { width: 56px; height: 56px; margin: 0 auto 1rem; background: var(--off-white); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.5rem; }
+
+.team { background: var(--off-white); }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.team-info h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem; }
+.team-info .role { color: var(--gold); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.25rem; }
+.team-info p { color: var(--slate); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem; }
+.team-creds { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.team-cred { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; color: var(--slate); }
+.team-cred::before { content: ''; min-width: 8px; height: 8px; margin-top: 6px; background: var(--gold); }
+.team-aside { display: grid; gap: 1.5rem; }
+.team-stat-card { background: var(--white); padding: 1.75rem; border-bottom: 2px solid var(--gold); box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.team-stat-card h4 { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); margin-bottom: 0.35rem; }
+.team-stat-card p { font-size: 0.85rem; color: var(--slate); margin-top: 0.25rem; line-height: 1.6; }
+
+.cta-section { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); text-align: center; padding: 5rem 2rem; }
+.cta-section h2 { font-family: var(--serif); font-size: 2rem; color: var(--white); margin-bottom: 1rem; }
+.cta-section p { color: var(--silver); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2rem; }
+
+footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 2rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 2rem; }
+.footer-brand { max-width: 320px; }
+.footer-brand h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--white); margin-bottom: 0.75rem; }
+.footer-brand h3 span { color: var(--gold); }
+.footer-brand p { font-size: 0.825rem; color: var(--silver); line-height: 1.6; }
+.footer-col h4 { font-size: 0.75rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.footer-col a { display: block; font-size: 0.85rem; color: var(--silver); text-decoration: none; padding: 0.25rem 0; transition: color 0.2s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { font-size: 0.75rem; color: var(--silver); }
+.footer-certs { display: flex; gap: 1rem; flex-wrap: wrap; }
+.footer-certs span { font-size: 0.7rem; color: var(--silver); border: 1px solid rgba(255,255,255,0.1); padding: 0.3rem 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+@media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } .capabilities-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .nav-links { display: none; } .mobile-toggle { display: block; }
+  .hero-stats { flex-direction: column; gap: 2rem; }
+  .about-grid, .team-grid { grid-template-columns: 1fr; }
+  .services-grid, .contract-grid { grid-template-columns: 1fr; }
+  .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { flex-direction: column; } .hero h1 { font-size: 2.25rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SAFAHI<span>CORP</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Request Proposal</a>
+    <button class="mobile-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">California State Government Technology Partner</div>
+    <h1>Specialized Technology Consulting for <em>California State Agencies</em></h1>
+    <p>Safahi Corp delivers expert software development, advisory, and technical services to California state departments. We build the tools that power public infrastructure.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a Conversation</a>
+      <a href="#services" class="btn-outline">View Capabilities</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><h3>10,200+</h3><p>Lines of Production Code</p></div>
+      <div class="hero-stat"><h3>3</h3><p>Open-Source Civil 3D Tools</p></div>
+      <div class="hero-stat"><h3>UCSB</h3><p>Computer Science Team</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">About Safahi Corp</div>
+        <h2 class="section-title">A Small Business Built for Government-Scale Technical Challenges</h2>
+        <p>Safahi Corp is a California-based technology consulting firm specializing in software development, systems advisory, and technical services for state government agencies.</p>
+        <p>Founded by Samuel Safahi, a UC Santa Barbara Computer Science graduate, the firm combines deep academic foundations with hands-on engineering expertise. Our team of UCSB-trained developers brings rigorous, modern approaches to government technology challenges.</p>
+        <p>We work across the full technology lifecycle: from requirements analysis and architecture design through development, deployment, documentation, and ongoing maintenance. Our focus areas include Autodesk Civil 3D development, enterprise software engineering, deployment automation, and technical advisory services.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card"><h4>California Small Business</h4><p>Registered California small business committed to supporting state agency missions through specialized technical services.</p></div>
+        <div class="highlight-card"><h4>UC Santa Barbara Engineering</h4><p>Our team holds Computer Science degrees from UCSB, one of the nation's top engineering programs, ensuring rigorous technical foundations.</p></div>
+        <div class="highlight-card"><h4>Open-Source Transparency</h4><p>Our work is publicly verifiable on GitHub. We believe government technology partners should demonstrate capability through code, not just credentials.</p></div>
+        <div class="highlight-card"><h4>Agile &amp; Responsive</h4><p>As a focused firm, we mobilize rapidly on task orders with direct senior-level attention on every engagement. No layers, no delays.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">Core Practice Areas</h2>
+    <p class="section-desc">We deliver specialized technical services aligned with California state agency procurement categories and operational needs.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#9881;</div>
+        <h3>Software Development</h3>
+        <p>Custom application development for state agency workflows, from concept through deployment.</p>
+        <ul><li>Autodesk Civil 3D .NET Plugins</li><li>Enterprise Application Development</li><li>API Design &amp; Integration</li><li>Legacy System Modernization</li></ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9878;</div>
+        <h3>Technical Advisory</h3>
+        <p>Expert guidance on technology strategy, architecture decisions, and system optimization.</p>
+        <ul><li>Technology Assessment &amp; Planning</li><li>Architecture Review &amp; Design</li><li>Vendor-Neutral Evaluation</li><li>Standards &amp; Compliance Advisory</li></ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9783;</div>
+        <h3>Deployment &amp; Infrastructure</h3>
+        <p>Enterprise packaging, distribution, and infrastructure management for state IT environments.</p>
+        <ul><li>Installer &amp; Package Engineering</li><li>Enterprise Deployment (SCCM, GPO)</li><li>CI/CD Pipeline Design</li><li>Auto-Update &amp; Version Management</li></ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9997;</div>
+        <h3>Documentation &amp; Training</h3>
+        <p>Comprehensive documentation and training materials for long-term maintainability and adoption.</p>
+        <ul><li>Technical Documentation</li><li>User Guides &amp; Quick References</li><li>Training Material Development</li><li>Knowledge Transfer Programs</li></ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9874;</div>
+        <h3>CAD &amp; Civil Engineering Tools</h3>
+        <p>Specialized Autodesk Civil 3D customization for transportation and civil infrastructure.</p>
+        <ul><li>Custom Commands &amp; Routines</li><li>Corridor &amp; Alignment Automation</li><li>Template &amp; Style Development</li><li>Subassembly Programming</li></ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#8635;</div>
+        <h3>Maintenance &amp; Support</h3>
+        <p>Ongoing maintenance, updates, and support to keep agency tools current and operational.</p>
+        <ul><li>Application Lifecycle Management</li><li>Version Compatibility Updates</li><li>Bug Resolution &amp; Patching</li><li>Performance Optimization</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contracts" id="work">
+  <div class="section-inner">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Demonstrated Capabilities</h2>
+    <p class="section-desc">Our work is publicly verifiable. Every project below is open-source on GitHub, available for independent technical review.</p>
+    <div class="contract-grid">
+      <div class="contract-card">
+        <span class="tag">Civil 3D Programming</span>
+        <h3>C3DAlignmentToolkit</h3>
+        <p>Production-grade Civil 3D .NET plugin for alignment creation, offset operations, corridor generation, surface extraction, and batch export. Seven custom commands with full documentation.</p>
+        <div class="contract-meta"><span><strong>1,700+</strong> lines C#</span><span><strong>.NET 4.8</strong> / Civil 3D 2025</span><span><strong>GitHub</strong> Public</span></div>
+      </div>
+      <div class="contract-card">
+        <span class="tag">Reporting &amp; Automation</span>
+        <h3>C3DReportEngine</h3>
+        <p>Automated report generation and batch PDF plotting plugin. Supports alignment, profile, surface, and pipe network reports with CSV, HTML, and PDF export.</p>
+        <div class="contract-meta"><span><strong>3,600+</strong> lines C#</span><span><strong>PlotEngine</strong> API</span><span><strong>GitHub</strong> Public</span></div>
+      </div>
+      <div class="contract-card">
+        <span class="tag">Deployment Engineering</span>
+        <h3>C3DDeploymentPackager</h3>
+        <p>Enterprise deployment CLI and autoloader plugin supporting ClickOnce, InnoSetup, and MSI/WiX packaging with registry-based autoloading and update management.</p>
+        <div class="contract-meta"><span><strong>4,800+</strong> lines C#</span><span><strong>Multi-format</strong> Installers</span><span><strong>GitHub</strong> Public</span></div>
+      </div>
+      <div class="contract-card">
+        <span class="tag">Active Pursuit</span>
+        <h3>State of California Engagements</h3>
+        <p>Safahi Corp is actively pursuing technology consulting contracts with California state agencies, including specialized software development and advisory services for infrastructure programs.</p>
+        <div class="contract-meta"><span><strong>California</strong> State Agencies</span><span><strong>RFQ-ITS</strong> Procurement</span><span><strong>2026</strong> Active</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label">Technical Capabilities</div>
+    <h2 class="section-title">Technology Stack</h2>
+    <p class="section-desc">Deep proficiency across the platforms and tools that power California state agency technology systems.</p>
+    <div class="capabilities-grid">
+      <div class="cap-item"><div class="cap-icon">C#</div><h4>C# / .NET Framework</h4><p>Expert-level .NET 4.8</p></div>
+      <div class="cap-item"><div class="cap-icon">3D</div><h4>Autodesk Civil 3D</h4><p>Full .NET API stack</p></div>
+      <div class="cap-item"><div class="cap-icon">&#9683;</div><h4>AutoCAD API</h4><p>AcDbMgd, AcMgd, AcCoreMgd</p></div>
+      <div class="cap-item"><div class="cap-icon">( )</div><h4>AutoLISP</h4><p>Scripts &amp; automation</p></div>
+      <div class="cap-item"><div class="cap-icon">&#8862;</div><h4>Installer Engineering</h4><p>ClickOnce, InnoSetup, WiX</p></div>
+      <div class="cap-item"><div class="cap-icon">&#9734;</div><h4>Git / CI-CD</h4><p>Version control &amp; pipelines</p></div>
+      <div class="cap-item"><div class="cap-icon">&#9635;</div><h4>Enterprise Deployment</h4><p>SCCM, Group Policy, Registry</p></div>
+      <div class="cap-item"><div class="cap-icon">&#9998;</div><h4>Technical Writing</h4><p>Docs, guides, training</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="section-inner">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title">Our Team</h2>
+    <p class="section-desc" style="margin-bottom: 3rem;">Led by UC Santa Barbara-trained engineers with deep expertise in Civil 3D and enterprise software.</p>
+    <div class="team-grid">
+      <div class="team-info">
+        <h3>Samuel Safahi</h3>
+        <p class="role">Founder &amp; Principal Consultant</p>
+        <p>Samuel founded Safahi Corp to bring specialized, high-quality technology consulting to California state agencies. With a Computer Science degree from UC Santa Barbara and extensive Autodesk Civil 3D development experience, he leads all technical engagements personally.</p>
+        <p>His development philosophy emphasizes clean, documented, maintainable code — every project is built to be understood and extended by the client's own team long after the engagement ends.</p>
+        <div class="team-creds">
+          <div class="team-cred">B.S. Computer Science, UC Santa Barbara</div>
+          <div class="team-cred">5+ years Autodesk Civil 3D .NET API development</div>
+          <div class="team-cred">Expert in C#, .NET Framework 4.8, AutoLISP</div>
+          <div class="team-cred">3 open-source Civil 3D tools (10,200+ lines of C#)</div>
+          <div class="team-cred">Enterprise deployment &amp; packaging specialist</div>
+        </div>
+      </div>
+      <div class="team-aside">
+        <div class="team-stat-card"><h4>UCSB Engineering Team</h4><p>Our development staff includes UC Santa Barbara Computer Science graduates, bringing rigorous academic training and current best practices to every engagement.</p></div>
+        <div class="team-stat-card"><h4>Direct Senior Engagement</h4><p>Unlike large firms where senior staff sell and juniors deliver, our principal consultant is hands-on for every line of code and every deliverable.</p></div>
+        <div class="team-stat-card"><h4>Scalable Capacity</h4><p>20-40 hours per week dedicated availability for active contracts, with additional UCSB-trained developers for surge capacity on complex engagements.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <h2>Ready to Discuss Your Next Project?</h2>
+  <p>We respond to all inquiries within one business day. Let's explore how Safahi Corp can support your agency's technology needs.</p>
+  <a href="mailto:dev@soapboxsuperapp.com" class="btn-primary">dev@soapboxsuperapp.com</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><h3>SAFAHI<span>CORP</span></h3><p>California-based technology consulting firm specializing in software development, advisory, and technical services for state government agencies.</p></div>
+    <div class="footer-col"><h4>Services</h4><a href="#services">Software Development</a><a href="#services">Technical Advisory</a><a href="#services">Deployment Engineering</a><a href="#services">Documentation &amp; Training</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#about">About</a><a href="#work">Portfolio</a><a href="#team">Team</a><a href="#contact">Contact</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="mailto:dev@soapboxsuperapp.com">dev@soapboxsuperapp.com</a><a href="https://github.com/samisbakedham" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Safahi Corp. All Rights Reserved.</p>
+    <div class="footer-certs"><span>California Small Business</span><span>UCSB Engineering</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
