@@ -91,7 +91,24 @@ nav a{min-height:28px;display:flex;align-items:center}
  nav a{min-height:38px;padding:8px 0;border-bottom:1px solid var(--line)}
  #menu-toggle:not([hidden])[aria-expanded=false]+nav{display:none}
 }
-dialog{border:none;border-radius:15px;padding:30px;color:#123941;width:min(90%,660px)}dialog::backdrop{background:#0c3038aa}dialog button{margin-top:20px}.results a{display:block;margin-top:13px;text-decoration:underline}.results{margin-bottom:20px}.top small a{display:inline-block!important;text-decoration:underline;margin-right:8px}@media(max-width:740px){.top .wrap{height:auto;min-height:45px}.top small a{display:block!important}.top .wrap>a{flex-shrink:0}}</style><body><a class="skip" href="#main">Skip to content</a>
+dialog{border:none;border-radius:15px;padding:30px;color:#123941;width:min(90%,660px)}dialog::backdrop{background:#0c3038aa}dialog button{margin-top:20px}.results a{display:block;margin-top:13px;text-decoration:underline}.results{margin-bottom:20px}.top small a{display:inline-block!important;text-decoration:underline;margin-right:8px}@media(max-width:740px){.top .wrap{height:auto;min-height:45px}.top small a{display:block!important}.top .wrap>a{flex-shrink:0}}
+dialog.directory{padding:0;overflow:hidden;width:min(94%,600px);max-height:90vh;max-height:90dvh}
+dialog.directory[open]{display:flex;flex-direction:column}
+.directory h2{padding:22px 90px 16px 20px;font-size:29px}
+.directory>button{position:absolute;top:14px;right:14px;padding:9px 14px;margin:0}
+.directory .results{display:flex;min-height:0;flex-direction:column;padding:0 20px;margin:0}
+.directory .results a{margin:0 0 14px;font-size:15px}
+.directory label{font-weight:650}
+.directory .filter{display:flex;gap:9px;padding:6px 0}
+.directory input{min-width:0;flex:1;border:1px solid #546f74;border-radius:6px;padding:10px;font:inherit;color:inherit}
+.filter button{margin:0;background:#e3f1ed;color:#153d42;padding:7px 11px}
+.directory [role=status]{margin:6px 0 10px;color:#31595c;font-size:14px}
+.directory ul{padding:0;margin:0;list-style:none;overflow-y:auto;overscroll-behavior:contain}
+.directory ul:focus-visible{outline-offset:-3px}
+.directory li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 2px;border-top:1px solid #cfdfd8;font-weight:600}
+.directory li span{color:#205758;background:#e5f2ed;padding:4px 8px;border-radius:4px;font-size:13px;white-space:nowrap}
+.directory li span.linksite{color:#794118;background:#fbedd9}
+</style><body><a class="skip" href="#main">Skip to content</a>
 <div class="top"><div class="wrap"><small><a href="index.html#work">← Safahi Corp.</a> Independent demo · Not affiliated with LARL</small><a href="#locations">Locations &amp; hours</a><a href="https://catalog.larl.org/MyAccount/Home"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"></path></svg>My account</a></div></div>
 <header class="wrap"><a class="brand" href="#"><svg width="59" height="51" viewBox="0 0 59 51" aria-hidden="true"><circle fill="#ef823f" cx="30" cy="16" r="15"></circle><path fill="#fff" d="M4 11q14 0 26 11 12-11 25-11v24H4Z"></path><path fill="#116968" d="M5 15Q17 16 28 25V38Q15 30 5 31ZM54 15Q42 16 32 25V38Q45 30 54 31Z"></path><path stroke="#123b43" stroke-width="3" fill="none" d="M1 35Q16 35 30 43Q43 35 58 35M1 41Q16 41 30 49Q43 41 58 41"></path></svg><span>Lake Agassiz<small>Regional Library</small></span></a>
 <button hidden id="menu-toggle" aria-controls="primary" aria-expanded="false">Menu</button><nav id="primary" aria-label="Primary"><a href="#shelf">Books &amp; media</a><a href="#events">Events</a><a href="https://larl.org/ebooks/">Digital library</a><a href="#news">News</a><a class="mobile-link" href="#locations">Locations</a><a class="mobile-link" href="https://larl.org/get-a-library-card/">Get a library card</a></nav><a class="card" href="https://larl.org/get-a-library-card/">Get a library card</a></header>
@@ -240,7 +257,30 @@ const dialog=document.querySelector('dialog'),result=dialog.querySelector('.resu
 dialog.querySelector('button').onclick=()=>dialog.close();
 function show(title){result.replaceChildren();dialog.querySelector('h2').textContent=title;dialog.showModal()}
 function item(text,url){const node=document.createElement(url?'a':'p');node.textContent=text;if(url)node.href=url;result.append(node)}
-document.querySelectorAll('a[href="#locations"]').forEach(a=>a.onclick=e=>{e.preventDefault();show('Locations');item('Official hours and directions ↗','https://larl.org/locations/');locations.forEach(x=>item(x.join(' · ')))});
+document.querySelectorAll('a[href="#locations"]').forEach(a=>a.onclick=e=>{
+ e.preventDefault();
+ dialog.classList.add('directory');
+ show('Locations');
+ item('Official hours and directions ↗','https://larl.org/locations/');
+ result.insertAdjacentHTML('beforeend','<label for="place">Find a community</label><div class="filter"><input type="search" id="place" autocomplete="off" placeholder="Town or city"><button type="button">Clear filter</button></div><p role="status"></p><ul tabindex="0" aria-label="Matching locations"></ul>');
+ const field=result.querySelector('input'),list=result.querySelector('ul');
+ function filterPlaces(){
+  const rows=locations.filter(([place])=>place.toLowerCase().includes(field.value.trim().toLowerCase()));
+  list.replaceChildren();
+  for(const [town,type] of rows){
+   const li=document.createElement('li'),badge=document.createElement('span');
+   badge.textContent=type;
+   if(type.includes('LINK'))badge.className='linksite';
+   li.append(town,badge); list.append(li);
+  }
+  list.scrollTop=0;
+  result.querySelector('[role=status]').textContent=rows.length?rows.length+' of '+locations.length+' locations':'No matches. Try fewer letters or clear the filter.';
+ }
+ field.oninput=filterPlaces;
+ result.querySelector('button').onclick=()=>{field.value='';filterPlaces();field.focus()};
+ filterPlaces();field.focus();
+});
+dialog.addEventListener('close',()=>dialog.classList.remove('directory'));
 document.querySelectorAll('article a').forEach(a=>{const row=content.find(r=>a.textContent.startsWith(r[0]));if(row)a.onclick=e=>{e.preventDefault();show(row[0]);item(row[1]);if(row[2]==='events'){item('Sample program · Jan '+row[3]+' · '+row[4]);item('Official event calendar ↗','https://larl.libnet.info/events')}}});
 const form=document.querySelector('form');form.onsubmit=e=>{e.preventDefault();const term=form.term.value.trim(),type=form.collection.value;
 show(({books:'Catalog',events:'Events in the next 30 days',website:'Library pages'})[type]+(term?' · '+term:''));

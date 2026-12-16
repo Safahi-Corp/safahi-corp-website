@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample library task review | Safahi Corp.</title>
+<meta name="description" content="A worked example of a library website task review, with before and after screenshots and repeatable keyboard tests.">
+<link rel="stylesheet" href="site.css"><link rel="icon" href="mark.svg">
+<style>
+main.wrap{max-width:940px;padding:60px 0}
+h1{font-size:clamp(42px,6vw,76px)}h2{font-size:clamp(31px,4vw,43px);margin:40px 0 18px}
+p,li{max-width:68ch}li{padding-bottom:9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;padding:24px;background:#e8eee7;border-radius:12px}
+figure:first-child{background:#f4e6d4}
+figure img{display:block;width:100%;height:auto;max-width:270px;margin:auto;border-radius:10px}
+figcaption{margin:0 auto 20px;max-width:31ch}
+figcaption strong{display:block;font-size:20px}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid #bccbc5;padding:16px 12px 16px 0;vertical-align:top}
+td:first-child{font-weight:600}th{color:#086860}
+aside{margin:36px 0;background:#e2eee5;padding:24px;border-left:4px solid #086860}aside p{margin:5px 0}
+@media(max-width:620px){.pair{grid-template-columns:1fr}th,td{font-size:14px}main.wrap{padding:36px 0}}
+@media print{header,footer,main .button{display:none}main.wrap{padding:0;width:100%}.pair{grid-template-columns:1fr 1fr}figure img{max-width:155px}figure{padding:12px}h1{font-size:36px}p,li,th,td,figcaption{font-size:11pt}h2{font-size:22px;margin:18px 0 6px}aside{margin:12px 0;padding:10px}section,figure,table{break-inside:avoid}}
+</style></head>
+<body><header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="42">Safahi Corp.</a><a class="text" href="index.html#services">Review scope</a></header>
+<main class="wrap">
+<div class="label">Sample report &nbsp; / &nbsp; December 16, 2026</div>
+<h1>Can a patron find a pickup site and get back to search?</h1>
+<p>We tested three tasks on Safahi Corp.’s own library prototype. This sample shows one finding from the review and how we checked the fix. The library did not commission this work.</p>
+<aside><strong>High priority · Directory navigation · Fixed in the preview</strong>
+<p>Opening Locations with a keyboard put focus on a Close button that was partly hidden on a phone. A patron could press Escape, but the screen gave little indication of where focus had gone.</p></aside>
+<div class="pair">
+<figure><figcaption><strong>Before</strong>The Close button is clipped at the bottom of the list. Look for the orange focus ring.</figcaption><a href="directory-before.png"><img src="directory-before.png" alt="The full directory with only the top edge of the focused Close button showing." width="390" height="844"></a></figure>
+<figure><figcaption><strong>After</strong>Close stays at the top. Type Ulen to narrow the directory to one pickup site.</figcaption><a href="directory-after.png"><img src="directory-after.png" alt="Filter field showing Ulen, one matching LINK site and a visible Close button." width="390" height="844"></a></figure>
+</div>
+<section><h2>Reproduce the finding</h2>
+<ol><li>Set the browser viewport to 390 × 844 pixels. Tab to Locations &amp; hours in the shortcuts below the search box and press Enter.</li>
+<li>In the original version, the dialog ended at 825 pixels from the top of the screen. The bottom of Close was at 864 pixels, leaving 39 pixels clipped.</li>
+<li>In the revised version, focus starts in the community filter. Only the list scrolls. Clear the filter to restore all 22 entries, then press Escape to return focus to the shortcut.</li></ol>
+<a class="button" href="library.html">Try the revised directory ↗</a></section>
+<section><h2>Retest results</h2>
+<table aria-label="Three tasks on the independent library preview"><thead><tr><th>Task</th><th>Observed result</th></tr></thead><tbody>
+<tr><td>Find Ulen and return</td><td>One matching LINK site. Clear restored 22 locations. Escape returned focus to the original link.</td></tr>
+<tr><td>Find storytime</td><td>The event calendar link kept the word “storytime” after submission.</td></tr>
+<tr><td>Look up Moby-Dick</td><td>The catalog link included the complete title, including the hyphen.</td></tr>
+</tbody></table>
+<p class="note">Tested in Chrome at 320 × 640, 390 × 844 and 1360 × 900. We inspected the outgoing links and stopped before registration or sign-in. These browser checks cover the static prototype only. They do not establish accessibility compliance or measure real patron behavior.</p></section>
+<section><h2>What staff can check next</h2><p>After adding a new location, open the directory with a keyboard, filter for that location and clear the search. Confirm that the list count updates and that the Close button stays visible.</p>
+<a class="text" href="index.html#contact">Discuss a review of your site ↗</a></section></main>
+<footer class="wrap">Safahi Corp. · Goleta, California<a href="index.html">Return home</a></footer></body></html>
