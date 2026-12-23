@@ -86,3 +86,9 @@ p{font-size:16px}.button{padding:13px 15px;gap:10px}
 dl{font-size:14px;column-gap:6px}
 }
 @media(max-width:390px){.wrap{width:91%}.links{gap:14px}.links .button{font-size:13px;padding:12px 9px}nav{gap:7px}.outline{font-size:13px}.text{font-size:13px}}
+
+#team{border-bottom:1px solid #acc2bb;padding-bottom:clamp(36px,5vw,72px)}
+#team .offer{margin-bottom:0}
+#team strong{color:var(--accent)}
+#team p{margin-bottom:0}
+@media(max-width:390px){header nav a{font-size:14px}}
