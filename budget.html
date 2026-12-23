@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>California Budget Explorer | Safahi Corp.</title>
+    <meta
+      name="description"
+      content="Explore five enacted California state budgets. Compare agency allocations and funding sources, inspect the math and download the data."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="budget.css" />
+    <script defer src="budget-data.js"></script>
+    <script defer src="budget.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <a class="brand" href="./"
+          ><img src="mark.svg" alt="" width="35" />Safahi Corp.</a
+        >
+        <nav>
+          <a href="#sources">Sources</a
+          ><a href="./#dashboard">Dashboard package ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <div class="tag">Independent demo &nbsp; / &nbsp; Public finance</div>
+          <h1>California Budget Explorer</h1>
+          <p>Five years of enacted state budgets, by agency and fund.</p>
+          <img alt="" src="sierra.svg" />
+        </div>
+      </div>
+      <noscript
+        >Enable JavaScript to explore the data.
+        <a
+          href="https://ebudget.ca.gov/2026-27/pdf/Enacted/BudgetSummary/SummaryCharts.pdf"
+          >Open the state budget PDF</a
+        >.</noscript
+      >
+      <div class="wrap">
+        <div class="controls flex">
+          <label
+            >Fiscal year
+            <select id="fy"></select></label
+          ><label
+            >Funding
+            <select id="fund">
+              <option value="3">All state funds</option>
+              <option value="0">General Fund</option>
+              <option value="1">Special Funds</option>
+              <option value="2">Bond Funds</option>
+            </select></label
+          >
+          <button id="csv">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" /></svg
+            >Download CSV
+          </button>
+        </div>
+        <div class="layout">
+          <div class="side">
+            <section class="total" aria-label="Budget trend">
+              <div id="metric" aria-live="polite"></div>
+              <div id="trend"></div>
+            </section>
+            <section>
+              <h2>Funding mix</h2>
+              <p id="mixLabel"></p>
+              <div id="mix"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="flex">
+              <h2>Agency allocations</h2>
+              <div class="switch">
+                <button id="chart" aria-pressed="true">Chart</button
+                ><button id="table" aria-pressed="false">Table</button>
+              </div>
+            </div>
+            <p id="hint"></p>
+            <div id="list"></div>
+            <button id="more"></button>
+          </section>
+        </div>
+        <section id="sources">
+          <h2>Sources &amp; methodology</h2>
+          <p>
+            California Department of Finance · Enacted Budget Summary Charts,
+            page 3 of each PDF. Select a fiscal year below to check the original
+            figures.
+          </p>
+          <div id="refs"></div>
+          <p>
+            These are spending plans at enactment in nominal dollars. Actual
+            spending and later revisions can differ. The totals cover General,
+            Special and Bond Funds. Federal funds and reimbursements are
+            excluded.
+          </p>
+          <p>
+            For consistent comparisons, we combine Business and Consumer
+            Services with Housing and Homelessness in 2026–27. The CSV preserves
+            the original split and all fund columns for the selected year. A
+            dash in the source counts as zero. Negative amounts are retained.
+            Shares and annual changes use published totals in millions before
+            display rounding. Components can differ slightly from totals because
+            the state rounds each figure independently.
+          </p>
+          <a href="dashboard.pdf">Download our dashboard package (PDF) ↗</a>
+        </section>
+        <footer>
+          Independent demonstration by <a href="./">Safahi Corp.</a> · No state
+          affiliation or endorsement.
+        </footer>
+      </div>
+    </main>
+    <dialog aria-labelledby="detailTitle">
+      <button id="close" aria-label="Close details">×</button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>
